@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Info Page</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Consolas, monospace;
+    }
+
+    body{
+        background:black;
+        color:#00ff66;
+        overflow:hidden;
+    }
+
+    /* Matrix Background */
+    canvas{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        z-index:-1;
+    }
+
+    .container{
+        width:90%;
+        max-width:700px;
+        margin:80px auto;
+        padding:30px;
+        border:2px solid #00ff66;
+        border-radius:15px;
+        background:rgba(0,0,0,0.8);
+        box-shadow:0 0 25px #00ff66;
+        text-align:center;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow{
+        from{
+            box-shadow:0 0 10px #00ff66;
+        }
+        to{
+            box-shadow:0 0 30px #00ff66;
+        }
+    }
+
+    h1{
+        font-size:40px;
+        margin-bottom:15px;
+        text-shadow:0 0 10px #00ff66;
+    }
+
+    .typing{
+        font-size:20px;
+        white-space:nowrap;
+        overflow:hidden;
+        border-right:3px solid #00ff66;
+        width:0;
+        animation: typing 4s steps(30,end) forwards,
+                   blink 0.7s infinite;
+        margin:auto;
+    }
+
+    @keyframes typing{
+        from{ width:0; }
+        to{ width:100%; }
+    }
+
+    @keyframes blink{
+        50%{ border-color:transparent; }
+    }
+
+    .info{
+        margin-top:30px;
+        text-align:left;
+    }
+
+    .info p{
+        margin:15px 0;
+        font-size:18px;
+    }
+
+    .btn{
+        display:inline-block;
+        margin-top:25px;
+        padding:12px 25px;
+        color:black;
+        background:#00ff66;
+        text-decoration:none;
+        border-radius:8px;
+        font-weight:bold;
+        transition:0.3s;
+    }
+
+    .btn:hover{
+        background:black;
+        color:#00ff66;
+        border:1px solid #00ff66;
+        box-shadow:0 0 15px #00ff66;
+    }
+
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+    <h1>SENG RONG</h1>
+
+    <div class="typing">
+        Welcome to My Information Page...
+    </div>
+
+    <div class="info">
+        <p><strong>Name:</strong> Seng Rong</p>
+        <p><strong>Age:</strong> 16</p>
+        <p><strong>Skill:</strong> HTML, CSS, Drawing</p>
+        <p><strong>Status:</strong> Online</p>
+        <p><strong>Goal:</strong> Future Web Developer</p>
+    </div>
+
+    <a href="#" class="btn">ENTER SYSTEM</a>
+</div>
+
+<script>
+// Matrix Effect
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+
+for(let x = 0; x < columns; x++){
+    drops[x] = 1;
+}
+
+function draw(){
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#00ff66";
+    ctx.font = fontSize + "px monospace";
+
+    for(let i = 0; i < drops.length; i++){
+        const text = letters[Math.floor(Math.random()*letters.length)];
+
+        ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+        if(drops[i]*fontSize > canvas.height && Math.random() > 0.975){
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 33);
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
